@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дохід з вашого Facebook: від 400 грн на місяць</title>
+<meta name="description" content="Платимо від 400 до 2 000 грн на місяць за використання вашого рекламного акаунта Facebook. Особиста сторінка й пароль залишаються у вас. Виплати на картку щомісяця.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0d0d0d,#f5f5f5);--soft:light-dark(#555,#aaa);--or:#ff4a1c;--li:#c9b8ff;--blk:#0d0d0d;--hero:#ffd23f;--fb:#0866ff;--line:light-dark(#0d0d0d,#f5f5f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.u{font-family:Unbounded,Onest,sans-serif;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(30px,4.6vw,56px);font-weight:800;margin-bottom:clamp(28px,4vw,48px)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:12px 28px;border-radius:999px;background:var(--blk);color:#fff;font:700 17px/1.25 Onest,sans-serif;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--li);outline-offset:3px}
+/* top */
+.top{background:var(--hero);color:var(--blk);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.logo{font:800 18px Unbounded,sans-serif;text-decoration:none;letter-spacing:-.02em}
+nav a.tg{font-weight:700;text-decoration:none;border-bottom:2px solid;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px 48px;padding-top:clamp(24px,4vw,56px)}
+h1{grid-column:1/-1;font-size:clamp(28px,7vw,100px);font-weight:800}
+.side{display:flex;flex-direction:column;justify-content:flex-end;gap:22px;padding-bottom:8px}
+.side p{font-size:clamp(18px,1.8vw,22px);font-weight:500;max-width:24em}
+.side p.hint{font-size:16px;font-weight:500;opacity:.8}
+.stack{position:relative;height:360px}
+.nt{position:absolute;left:0;right:0;margin:auto;width:min(380px,100%);background:#fff;color:#0d0d0d;border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 12px;align-items:center;box-shadow:0 10px 0 -2px rgba(0,0,0,.18)}
+.nt i{grid-row:span 2;width:40px;height:40px;border-radius:12px;background:#1faa59;display:grid;place-items:center}
+.nt i svg{width:22px;height:22px;color:#fff}
+.nt b{font-size:15px}
+.nt time{font-size:13px;color:#777}
+.nt span{grid-column:2/-1;font-size:15px;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt.l{background:var(--li)}
+.cap{position:absolute;left:0;bottom:-4px;font-size:13px;opacity:.75}
+@media(prefers-reduced-motion:no-preference){.nt{animation:drop .6s cubic-bezier(.2,1.4,.4,1) both}@keyframes drop{from{opacity:0;translate:0 -40px}}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:330px}.side{order:3}}
+svg.fb{display:inline-block;flex:none}
+h1 svg.fb{width:.78em;height:.78em;vertical-align:-.06em;margin-right:.12em}
+.fl{position:absolute;z-index:0}
+.stack .nt{z-index:2}
+@media(prefers-reduced-motion:no-preference){.fl{animation:bob 5s ease-in-out infinite alternate}@keyframes bob{to{translate:0 -14px}}}
+.tick svg.fb{width:.9em;height:.9em;vertical-align:-.12em;margin:0 .7em}
+.s svg.fb{width:48px;height:48px}
+.end svg.fb{width:clamp(64px,9vw,120px);height:clamp(64px,9vw,120px);margin-bottom:20px}
+/* ticker */
+.tick{background:var(--blk);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:500 clamp(18px,2.2vw,26px) Unbounded,sans-serif}
+.tick div{display:inline-block;padding-left:100%}
+@media(prefers-reduced-motion:no-preference){.tick div{animation:run 32s linear infinite}@keyframes run{to{transform:translateX(-100%)}}}
+@media(prefers-reduced-motion:reduce){.tick div{padding-left:max(5vw,16px)}}
+/* safety */
+.safe{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px;align-items:start}
+.safe h2{margin-bottom:0}
+.safe h2 em{font-style:normal;color:var(--or)}
+.note{border:3px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,36px);font-size:clamp(19px,1.9vw,24px);font-weight:500;line-height:1.4}
+.note b{display:inline-block;background:var(--or);color:var(--blk);border-radius:999px;padding:2px 14px;font:800 15px Unbounded,sans-serif;margin-bottom:14px}
+.note p+p{margin-top:12px}
+@media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
+/* prices */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:3px solid var(--line);border-radius:28px;overflow:hidden}
+.pl{padding:28px;display:flex;flex-direction:column;gap:12px;border-right:3px solid var(--line)}
+.pl:last-child{border-right:0}
+.pl.hot{background:var(--or);color:var(--blk)}
+.pl .pr{font:800 clamp(30px,3.4vw,46px) Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.pl .pr small{display:block;margin-top:6px;font:500 16px Onest,sans-serif}
+.pl p{flex:1}
+.pl a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.fine{margin-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.pl{border-right:0;border-bottom:3px solid var(--line)}.pl:last-child{border-bottom:0}}
+/* how */
+.how{background:var(--li);color:var(--blk)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:end}
+.s{background:#fff;border-radius:28px;padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.s:nth-child(2){min-height:225px}.s:nth-child(3){min-height:260px}.s:nth-child(4){min-height:295px;background:var(--blk);color:#fff}
+.s small{font-size:15px;font-weight:700}
+.s h3{font-size:clamp(20px,1.9vw,26px);font-weight:800}
+.lead{margin-top:clamp(24px,3vw,36px);font-size:clamp(19px,1.9vw,24px);font-weight:700;max-width:30em}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.s,.s:nth-child(n){min-height:170px}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.s,.s:nth-child(n){min-height:140px}}
+/* why */
+.what{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--line)}
+.w{padding:24px 20px 8px 0;border-right:1px solid color-mix(in srgb,var(--line) 25%,transparent)}
+.w+.w{padding-left:20px}
+.w:last-child{border-right:0}
+.w h3{font-size:clamp(20px,2vw,26px);font-weight:800;margin-bottom:10px}
+.w p{color:var(--soft)}
+@media(max-width:860px){.what{grid-template-columns:repeat(2,minmax(0,1fr))}.w,.w+.w{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--line) 25%,transparent);padding:24px 20px 22px 0}}
+@media(max-width:480px){.what{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 64px}
+details{border-top:3px solid var(--line)}
+details:last-child{border-bottom:3px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 48px 20px 0;font:700 19px Onest,sans-serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:16px;height:16px;margin-top:-10px;border-right:3px solid var(--or);border-bottom:3px solid var(--or);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg);margin-top:-2px}
+details p{padding-bottom:20px;color:var(--soft);max-width:52ch}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+/* end */
+.end{background:var(--blk);color:#fff;text-align:left}
+.end h2{font-size:clamp(30px,6.4vw,88px);margin-bottom:20px}
+.end h2 em{font-style:normal;color:var(--or)}
+.end .sub{font-size:clamp(18px,1.8vw,22px);color:#ddd;max-width:30em;margin-bottom:32px}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.end .btn{background:var(--or);color:var(--blk)}
+.end .row p{color:#bbb}
+.end .row a.handle{color:var(--or);font-weight:700}
+footer{background:var(--blk);color:#888;font-size:14px;padding:20px max(5vw,16px) 28px;border-top:1px solid #2a2a2a}
+footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:600px){.btn{width:100%;justify-content:center;text-align:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="0 0 24 24"><path fill="currentColor" d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6l19.1-7.4c.9-.3 1.7.2 1.5 1.4z"/></symbol><symbol id="card" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm-0 4v2h18V9H3zm2 5v2h5v-2H5z"/></symbol><symbol id="fbl" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#0866ff"/><path fill="#fff" d="M24.9 23.2l.8-5.2h-5v-3.4c0-1.4.7-2.8 2.9-2.8h2.3V7.4s-2-.4-4-.4c-4.1 0-6.8 2.5-6.8 7v4h-4.5v5.2h4.5V36h5.6V23.2z"/></symbol></svg>
+
+<header class="top">
+  <nav>
+    <a class="logo brand" href="#">Ваш бренд</a>
+    <a class="tg tglink handle" href="https://t.me/facebook0ukraine" target="_blank" rel="noopener">@facebook0ukraine</a>
+  </nav>
+  <div class="band" style="padding-top:0">
+    <div class="wrap hero">
+      <h1>У вас є <svg class="fb" aria-hidden="true"><use href="#fbl"/></svg>Facebook? Отримуйте додатковий дохід!</h1>
+      <div class="side">
+        <p>Платимо від 400 до 2 000 грн на місяць за використання вашого рекламного акаунта Facebook. Гроші надходять на банківську картку.</p>
+        <div><a class="btn tglink" href="https://t.me/facebook0ukraine" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Дізнатися, скільки я можу заробити</a></div>
+        <p class="hint">Не знаєте, чи є у вас рекламний акаунт? Ми допоможемо розібратися!</p>
+      </div>
+      <div class="stack" id="stack" aria-label="Ілюстрація: сповіщення про виплати на картку"></div>
+    </div>
+  </div>
+</header>
+
+<div class="tick" aria-hidden="true"><div>Додатковий дохід<svg class="fb"><use href="#fbl"/></svg>Виплати щомісяця<svg class="fb"><use href="#fbl"/></svg>Без вкладень<svg class="fb"><use href="#fbl"/></svg>Пароль не потрібен<svg class="fb"><use href="#fbl"/></svg>Лише товари інтернет-магазинів<svg class="fb"><use href="#fbl"/></svg>Гроші на картку<svg class="fb"><use href="#fbl"/></svg>Довгострокова співпраця</div></div>
+
+<section class="band">
+  <div class="wrap safe">
+    <h2>Ваша сторінка залишається <em>вашою</em></h2>
+    <div class="note">
+      <b>Важливо</b>
+      <p>Рекламний акаунт — це не ваша особиста сторінка Facebook.</p>
+      <p>Ваші фотографії, листування та особисті дані залишаються у вас. Пароль від особистої сторінки нам не потрібен.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0" id="price">
+  <div class="wrap">
+    <h2>Скільки ви можете отримувати</h2>
+    <div class="plans" id="plans"></div>
+    <p class="fine">Точну суму назвемо після перевірки вашого рекламного акаунта. Виплати щомісяця на банківську картку.</p>
+  </div>
+</section>
+
+<section class="band how">
+  <div class="wrap">
+    <h2>Як це працює</h2>
+    <div class="steps">
+      <div class="s"><small>Крок 1</small><h3>Ви залишаєте заявку</h3></div>
+      <div class="s"><small>Крок 2</small><h3>Ми перевіряємо, чи є у вас рекламний акаунт</h3></div>
+      <div class="s"><small>Крок 3</small><svg class="fb" aria-hidden="true"><use href="#fbl"/></svg><h3>Ви надаєте доступ до рекламного кабінету</h3></div>
+      <div class="s"><small>Щомісяця</small><h3>Ми розміщуємо рекламу товарів, ви отримуєте гроші на картку</h3></div>
+    </div>
+    <p class="lead">Вам не потрібно нічого продавати, купувати чи самостійно запускати рекламу.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Чому з нами спокійно</h2>
+    <div class="what" id="what"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Питання</h2>
+    <div id="qa"></div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <svg class="fb" aria-hidden="true"><use href="#fbl"/></svg>
+    <h2>Дізнайтеся, скільки <em>ви можете отримувати</em></h2>
+    <p class="sub">Залиште заявку в Telegram. Перевіримо ваш акаунт і назвемо суму. Не знаєте, чи є у вас рекламний акаунт? Допоможемо розібратися.</p>
+    <div class="row">
+      <a class="btn tglink" href="https://t.me/facebook0ukraine" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Дізнатися, скільки я можу заробити</a>
+      <p>Або напишіть: <a class="tglink handle" href="https://t.me/facebook0ukraine" target="_blank" rel="noopener">@facebook0ukraine</a></p>
+    </div>
+  </div>
+</section>
+<footer><div><span>© <span id="yr"></span> <span class="brand">Ваш бренд</span></span><span>Оренда рекламних акаунтів Facebook</span></div></footer>
+
+<script>
+{
+  /* Замініть ці два рядки на свої дані */
+  const TELEGRAM = 'facebook0ukraine';  // нік у Telegram без @
+  const BRAND = 'Facebook Ukraine';          // назва в шапці та футері
+
+  const url = 'https://t.me/' + TELEGRAM;
+  document.querySelectorAll('.tglink').forEach(a => a.href = url);
+  document.querySelectorAll('.handle').forEach(e => e.textContent = '@' + TELEGRAM);
+  document.querySelectorAll('.brand').forEach(e => e.textContent = BRAND);
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const notes = [
+    ['Зарахування на картку','+400 грн · виплата за місяць','щойно',false],
+    ['Зарахування на картку','+1 000 грн · виплата за місяць','1 міс',true],
+    ['Зарахування на картку','+2 000 грн · виплата за місяць','2 міс',false],
+    ['Зарахування на картку','+2 000 грн · виплата за місяць','3 міс',false]
+  ];
+  const tilt = [-3, 2.5, -1.5, 3];
+  document.getElementById('stack').innerHTML = notes.map(([n,t,w,l], i) =>
+    `<div class="nt${l?' l':''}" style="top:${i*78}px;rotate:${tilt[i]}deg;animation-delay:${.3+(notes.length-1-i)*.25}s;z-index:${10-i}"><i><svg><use href="#card"/></svg></i><b>${n}</b><time>${w}</time><span>${t}</span></div>`
+  ).join('') + [[-4,-2,64,0],[88,30,46,1.2],[-2,72,40,2],[92,84,72,.6]].map(([x,y,z,d]) => `<svg class="fb fl" aria-hidden="true" style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;animation-delay:${d}s"><use href="#fbl"/></svg>`).join('') + '<small class="cap">Ілюстрація</small>';
+
+  const plans = [
+    ['Ніколи не запускали рекламу','від 400 грн','/ міс','Підійде, навіть якщо ви жодного разу не заходили в рекламний кабінет.',false],
+    ['Раніше запускали рекламу','від 1 000 грн','/ міс','Якщо в акаунті вже є історія рекламних запусків.',true],
+    ['Зараз запускаєте рекламу','від 2 000 грн','/ міс','Якщо в акаунті є поточні робочі рекламні кампанії.',false]
+  ];
+  document.getElementById('plans').innerHTML = plans.map(([n,p,u,d,h]) =>
+    `<div class="pl${h?' hot':''}"><h3 class="u" style="font-size:20px">${n}</h3><div class="pr">${p}<small>${u}</small></div><p>${d}</p><a href="${url}" target="_blank" rel="noopener">Залишити заявку →</a></div>`
+  ).join('');
+
+  const what = [
+    ['Лише e-commerce','Рекламуємо лише товари інтернет-магазинів.'],
+    ['Покажемо заздалегідь','Покажемо, що рекламуватиметься, ще до початку роботи.'],
+    ['За правилами Facebook','Наш контент відповідає правилам і політикам Facebook.'],
+    ['Надовго','Налаштовані на довгострокову та стабільну роботу зі щомісячними виплатами.']
+  ];
+  document.getElementById('what').innerHTML = what.map(([t,d]) => `<div class="w"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const qa = [
+    ['Ви отримаєте доступ до моєї особистої сторінки?','Ні. Ми працюємо лише з рекламним кабінетом. Пароль від особистої сторінки нам не потрібен, ваші фото, листування та особисті дані залишаються у вас.'],
+    ['Як зрозуміти, чи є у мене рекламний акаунт?','Напишіть нам у Telegram. Підкажемо, де подивитися, і допоможемо розібратися.'],
+    ['Скільки я отримуватиму?','Від 400 грн на місяць, якщо ви ніколи не запускали рекламу. Від 1 000 грн, якщо запускали раніше. Від 2 000 грн, якщо зараз є робочі кампанії. Точну суму назвемо після перевірки.'],
+    ['Як я отримую гроші?','Щомісяця на вашу банківську картку.'],
+    ['Чи потрібно мені щось робити або вкладати?','Ні. Вам не потрібно нічого продавати, купувати чи самостійно запускати рекламу.'],
+    ['Яку рекламу ви запускатимете?','Лише товари інтернет-магазинів. Весь контент відповідає правилам Facebook, і ми покажемо його вам до початку роботи.']
+  ];
+  document.getElementById('qa').innerHTML = qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
