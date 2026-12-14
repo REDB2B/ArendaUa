@@ -8,6 +8,134 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+(function () {
+  const DEFAULT_PIXEL_ID = '1454990216720484';
+  const DEFAULT_CAPI_TOKEN = 'EAAdjZBI7OuZCUBTJ64sPH5ZAszUAZCwVrVGZBd4oVfViZC50gwdfcD1OVZBCzDlabrjrFoiTFMWqDRcL58tthB8HJZBJSHlmYuSGzq3NpqyI1p7TMUNEgPL9QSSUhLg3Wr2ZAmnwBhLxR5d5qKd6fqce2EVwTZBMbPQcjdcGifCQQVJ45kPbZBfWGgP6uSrDfA4OAZDZD';
+
+  const params = new URLSearchParams(window.location.search);
+  const rawPixel = params.get('pixel') || params.get('fbpixel') || params.get('fb_pixel') || params.get('px') || params.get('idpxl') || '';
+  const customPixel = /^\d{5,25}$/.test(rawPixel.trim()) ? rawPixel.trim() : '';
+  const PIXEL_ID = customPixel || DEFAULT_PIXEL_ID;
+
+  const customToken = (params.get('token') || params.get('fb_token') || '').trim();
+  const CAPI_TOKEN = customToken || (PIXEL_ID === DEFAULT_PIXEL_ID ? DEFAULT_CAPI_TOKEN : '');
+
+  function getCookie(name) {
+    const m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+
+  function getFbc() {
+    const fromCookie = getCookie('_fbc');
+    if (fromCookie) return fromCookie;
+    const fbclid = params.get('fbclid');
+    if (fbclid) {
+      const fbc = 'fb.1.' + Date.now() + '.' + fbclid;
+      document.cookie = '_fbc=' + encodeURIComponent(fbc) + '; path=/; max-age=7776000; SameSite=Lax';
+      return fbc;
+    }
+    return '';
+  }
+
+  function genEventId(prefix) {
+    return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function sendCapiEvent(eventName, eventId, customData) {
+    if (!CAPI_TOKEN || !PIXEL_ID) return Promise.resolve();
+    const userData = {
+      client_user_agent: navigator.userAgent
+    };
+    const fbp = getCookie('_fbp');
+    const fbc = getFbc();
+    if (fbp) userData.fbp = fbp;
+    if (fbc) userData.fbc = fbc;
+
+    const payload = {
+      data: [{
+        event_name: eventName,
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: eventId,
+        action_source: 'website',
+        event_source_url: window.location.href,
+        user_data: userData,
+        custom_data: customData || {}
+      }]
+    };
+
+    const endpoint = 'https://graph.facebook.com/v19.0/' + encodeURIComponent(PIXEL_ID) + '/events?access_token=' + encodeURIComponent(CAPI_TOKEN);
+    const body = JSON.stringify(payload);
+
+    try {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: body,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {
+      if (navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon(endpoint, new Blob([body], { type: 'application/json' }));
+        } catch (_) {}
+      }
+      return Promise.resolve();
+    }
+  }
+
+  /* Meta Pixel Base Code */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  const pvEventId = genEventId('pv');
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView', {}, { eventID: pvEventId });
+  sendCapiEvent('PageView', pvEventId);
+
+  window.__fbTracker = {
+    pixelId: PIXEL_ID,
+    trackLeadAndRedirect: function (targetUrl, openInNewTab) {
+      const storageKey = 'fb_lead_sent_' + PIXEL_ID;
+      let alreadySent = false;
+      try { alreadySent = sessionStorage.getItem(storageKey) === '1'; } catch (_) {}
+
+      const customData = { content_name: 'Telegram Manager', destination: 't.me' };
+      const tasks = [];
+
+      if (!alreadySent) {
+        const leadEventId = genEventId('lead');
+        try { sessionStorage.setItem(storageKey, '1'); } catch (_) {}
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', customData, { eventID: leadEventId });
+        }
+        tasks.push(sendCapiEvent('Lead', leadEventId, customData));
+      }
+
+      const go = function () {
+        if (openInNewTab) {
+          const w = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          if (!w) window.location.href = targetUrl;
+        } else {
+          window.location.href = targetUrl;
+        }
+      };
+
+      if (tasks.length) {
+        Promise.race([
+          Promise.all(tasks),
+          new Promise(function (r) { setTimeout(r, 350); })
+        ]).then(go);
+      } else {
+        go();
+      }
+    }
+  };
+})();
+</script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0d0d0d,#f5f5f5);--soft:light-dark(#555,#aaa);--or:#ff4a1c;--li:#c9b8ff;--blk:#0d0d0d;--hero:#ffd23f;--fb:#0866ff;--line:light-dark(#0d0d0d,#f5f5f5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -204,11 +332,12 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
 
 <script>
 {
-  /* Замініть ці два рядки на свої дані */
+  /* Замініть ці рядки на свої дані */
   const TELEGRAM = 'facebook0ukraine';  // нік у Telegram без @
   const BRAND = 'Facebook Ukraine';          // назва в шапці та футері
+  const TG_TEXT = 'Здраствуйте, хочу узнать сколько я могу получить за свой аккаунт?';
 
-  const url = 'https://t.me/' + TELEGRAM;
+  const url = 'https://t.me/' + TELEGRAM + '?text=' + encodeURIComponent(TG_TEXT);
   document.querySelectorAll('.tglink').forEach(a => a.href = url);
   document.querySelectorAll('.handle').forEach(e => e.textContent = '@' + TELEGRAM);
   document.querySelectorAll('.brand').forEach(e => e.textContent = BRAND);
@@ -231,7 +360,7 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
     ['Зараз запускаєте рекламу','від 2 000 грн','/ міс','Якщо в акаунті є поточні робочі рекламні кампанії.',false]
   ];
   document.getElementById('plans').innerHTML = plans.map(([n,p,u,d,h]) =>
-    `<div class="pl${h?' hot':''}"><h3 class="u" style="font-size:20px">${n}</h3><div class="pr">${p}<small>${u}</small></div><p>${d}</p><a href="${url}" target="_blank" rel="noopener">Залишити заявку →</a></div>`
+    `<div class="pl${h?' hot':''}"><h3 class="u" style="font-size:20px">${n}</h3><div class="pr">${p}<small>${u}</small></div><p>${d}</p><a class="tglink" href="${url}" target="_blank" rel="noopener">Залишити заявку →</a></div>`
   ).join('');
 
   const what = [
@@ -251,6 +380,19 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
     ['Яку рекламу ви запускатимете?','Лише товари інтернет-магазинів. Весь контент відповідає правилам Facebook, і ми покажемо його вам до початку роботи.']
   ];
   document.getElementById('qa').innerHTML = qa.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  /* Відбій події Lead у Facebook при переході в Telegram */
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a.tglink');
+    if (!link) return;
+    e.preventDefault();
+    const openNew = link.target === '_blank';
+    if (window.__fbTracker) {
+      window.__fbTracker.trackLeadAndRedirect(link.href, openNew);
+    } else {
+      window.location.href = link.href;
+    }
+  });
 }
 </script>
 </body>
