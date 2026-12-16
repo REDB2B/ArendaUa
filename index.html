@@ -194,17 +194,6 @@ h1 svg.fb{width:.78em;height:.78em;vertical-align:-.06em;margin-right:.12em}
 .note b{display:inline-block;background:var(--or);color:var(--blk);border-radius:999px;padding:2px 14px;font:800 15px Unbounded,sans-serif;margin-bottom:14px}
 .note p+p{margin-top:12px}
 @media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
-/* prices */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:3px solid var(--line);border-radius:28px;overflow:hidden}
-.pl{padding:28px;display:flex;flex-direction:column;gap:12px;border-right:3px solid var(--line)}
-.pl:last-child{border-right:0}
-.pl.hot{background:var(--or);color:var(--blk)}
-.pl .pr{font:800 clamp(30px,3.4vw,46px) Unbounded,sans-serif;letter-spacing:-.03em;white-space:nowrap}
-.pl .pr small{display:block;margin-top:6px;font:500 16px Onest,sans-serif}
-.pl p{flex:1}
-.pl a{font-weight:700;min-height:44px;display:inline-flex;align-items:center}
-.fine{margin-top:16px;font-size:14px;color:var(--soft)}
-@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.pl{border-right:0;border-bottom:3px solid var(--line)}.pl:last-child{border-bottom:0}}
 /* how */
 .how{background:var(--li);color:var(--blk)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:end}
@@ -282,14 +271,6 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="price">
-  <div class="wrap">
-    <h2>Скільки ви можете отримувати</h2>
-    <div class="plans" id="plans"></div>
-    <p class="fine">Точну суму назвемо після перевірки вашого рекламного акаунта. Виплати щомісяця на банківську картку.</p>
-  </div>
-</section>
-
 <section class="band how">
   <div class="wrap">
     <h2>Як це працює</h2>
@@ -335,7 +316,7 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
   /* Замініть ці рядки на свої дані */
   const TELEGRAM = 'facebook0ukraine';  // нік у Telegram без @
   const BRAND = 'Facebook Ukraine';          // назва в шапці та футері
-  const TG_TEXT = 'Здрастуйте, хочу дізнатися скільки я можу отримати за свій акаунт?';
+  const TG_TEXT = 'Здраствуйте, хочу узнать сколько я могу получить за свой аккаунт?';
 
   const url = 'https://t.me/' + TELEGRAM + '?text=' + encodeURIComponent(TG_TEXT);
   document.querySelectorAll('.tglink').forEach(a => a.href = url);
@@ -353,11 +334,6 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
   document.getElementById('stack').innerHTML = notes.map(([n,t,w,l], i) =>
     `<div class="nt${l?' l':''}" style="top:${i*78}px;rotate:${tilt[i]}deg;animation-delay:${.3+(notes.length-1-i)*.25}s;z-index:${10-i}"><i><svg><use href="#card"/></svg></i><b>${n}</b><time>${w}</time><span>${t}</span></div>`
   ).join('') + [[-4,-2,64,0],[88,30,46,1.2],[-2,72,40,2],[92,84,72,.6]].map(([x,y,z,d]) => `<svg class="fb fl" aria-hidden="true" style="left:${x}%;top:${y}%;width:${z}px;height:${z}px;animation-delay:${d}s"><use href="#fbl"/></svg>`).join('') + '<small class="cap">Ілюстрація</small>';
-
-
-  document.getElementById('plans').innerHTML = plans.map(([n,p,u,d,h]) =>
-    `<div class="pl${h?' hot':''}"><h3 class="u" style="font-size:20px">${n}</h3><div class="pr">${p}<small>${u}</small></div><p>${d}</p><a class="tglink" href="${url}" target="_blank" rel="noopener">Залишити заявку →</a></div>`
-  ).join('');
 
   const what = [
     ['Лише e-commerce','Рекламуємо лише товари інтернет-магазинів.'],
