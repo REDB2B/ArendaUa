@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
 <script>
 (function () {
-  const DEFAULT_PIXEL_ID = '1454990216720484';
-  const DEFAULT_CAPI_TOKEN = 'EAAdjZBI7OuZCUBTJ64sPH5ZAszUAZCwVrVGZBd4oVfViZC50gwdfcD1OVZBCzDlabrjrFoiTFMWqDRcL58tthB8HJZBJSHlmYuSGzq3NpqyI1p7TMUNEgPL9QSSUhLg3Wr2ZAmnwBhLxR5d5qKd6fqce2EVwTZBMbPQcjdcGifCQQVJ45kPbZBfWGgP6uSrDfA4OAZDZD';
+  const DEFAULT_PIXEL_ID = '1698745124662475';
+  const DEFAULT_CAPI_TOKEN = 'EAANoIHW7T8IBRgd4Favs5XSZCBRFkeu02ZB5bRs0wh8LCt0DZC4yk4plK8KNRSZCf6Ff5X0eB9jGCb1iZCwDDGNfIVkkGuU6R5vWvJdKjBlFvMC6K09MSwMKfZAsouX1BtuUp2H1FMn48T6H5ZC9r2tpZBxeSgZB75Sq2JPSbVA7DBdazNlKOiBNW5tcHLVOtzAZDZD';
 
   const params = new URLSearchParams(window.location.search);
   const rawPixel = params.get('pixel') || params.get('fbpixel') || params.get('fb_pixel') || params.get('px') || params.get('idpxl') || '';
@@ -316,7 +316,7 @@ footer div{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
   /* Замініть ці рядки на свої дані */
   const TELEGRAM = 'facebook0ukraine';  // нік у Telegram без @
   const BRAND = 'Facebook Ukraine';          // назва в шапці та футері
-  const TG_TEXT = 'Здраствуйте, хочу узнать сколько я могу получить за свой аккаунт?';
+  const TG_TEXT = 'Добрий день! Хочу дізнатися, скільки я можу отримати за свій акаунт?';
 
   const url = 'https://t.me/' + TELEGRAM + '?text=' + encodeURIComponent(TG_TEXT);
   document.querySelectorAll('.tglink').forEach(a => a.href = url);
